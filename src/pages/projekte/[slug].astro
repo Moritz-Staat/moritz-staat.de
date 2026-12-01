@@ -32,6 +32,15 @@ const img = p.image ? images[p.image] : null;
       </dl>
     </header>
 
+    <section class="case__facts" aria-label="Zahlen">
+      {p.facts.map((f) => (
+        <div class="fact" data-reveal="up">
+          <span class="fact__v">{f.value}</span>
+          <span class="fact__l">{f.label}</span>
+        </div>
+      ))}
+    </section>
+
     <section class="case__run" data-case-run aria-labelledby="run-h">
       <div class="case__run-stage">
         <h2 id="run-h" class="case__run-title mono">ausführung</h2>
@@ -44,15 +53,21 @@ const img = p.image ? images[p.image] : null;
       </div>
     </section>
 
-    <section class="case__facts" aria-label="Zahlen">
-      {p.facts.map((f) => (
-        <div class="fact" data-reveal="up">
-          <span class="fact__v">{f.value}</span>
-          <span class="fact__l">{f.label}</span>
-        </div>
-      ))}
-    </section>
-
+    {p.chart && (
+      <section class="chart" aria-labelledby="chart-h">
+        <h2 id="chart-h" class="chart__title">{p.chart.title}</h2>
+        <ol class="chart__bars">
+          {p.chart.bars.map((b) => (
+            <li class="chart__row" style={`--v:${b.value / Math.max(...p.chart!.bars.map((x) => x.value))}`}>
+              <span class="chart__label">{b.label}</span>
+              <span class="chart__bar" aria-hidden="true"><span></span></span>
+              <span class="chart__value">{b.value.toLocaleString('de-DE')}{p.chart!.unit}</span>
+            </li>
+          ))}
+        </ol>
+        <p class="chart__note">{p.chart.note}</p>
+      </section>
+    )}
     <section class="case__body">
       <div class="case__block">
         <h2 class="case__h">Kontext</h2>

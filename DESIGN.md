@@ -55,7 +55,7 @@ Der Graph ist zugleich Inhalt (Stationen in Reihenfolge), Navigation (letzter Kn
 ## Komposition
 
 ```
-HERO (sticky, 260svh)       Name riesig oben links, Einleitung rechts darunter,
+HERO (sticky, 190svh)       Name riesig oben links, Einleitung rechts darunter,
                             Graph über die volle Breite unten. Token läuft mit dem Scroll.
 ÜBER MICH (asym. Paar)      Porträt 4 Spalten, Text 6 Spalten ab Linie 5
 STATIONEN (Index-Liste)     Übergangstabelle: Ereignis | Zustand | Organisation | Zeitraum, aufklappbar

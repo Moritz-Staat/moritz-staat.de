@@ -27,11 +27,9 @@ const fmtMonth = (d: string) => {
           <a class="pill-btn" href="#kontakt" data-fill><span class="pill-btn__fill" aria-hidden="true"></span><span>Kontakt</span></a>
         </div>
         <div class="hero__aside">
-          <p class="hero__gloss" data-reveal="fade" data-intro data-delay="0.5">
-            <span class="mono">Staat</span>, englisch <em>state</em>: der Zustand eines Systems.
-          </p>
+          <p class="hero__role">Werkstudent Digitalisierung bei W&amp;S Technik, {site.place}</p>
           <p class="hero__intro">{site.intro}</p>
-          <p class="hero__role">{site.role}, {site.place}</p>
+          <p class="hero__gloss"><span class="mono">Staat</span>, englisch <em>state</em>: der Zustand eines Systems.</p>
         </div>
       </div>
       <div class="hero__graph" data-reveal="fade" data-intro data-delay="0.35">
@@ -59,14 +57,13 @@ const fmtMonth = (d: string) => {
     </header>
     <ol class="transitions">
       <li class="transitions__head" aria-hidden="true">
-        <span>Ereignis</span><span>Zustand</span><span>Organisation</span><span>Zeitraum</span>
+        <span>Zustand</span><span>Organisation</span><span>Zeitraum</span><span>Status</span>
       </li>
       {table.map((s) => (
         <li class="tr" id={`station-${s.id}`} data-reveal="up">
           <details class="tr__details">
             <summary class="tr__row">
-              <span class="tr__event mono">{s.event}</span>
-              <span class="tr__state">{s.title}</span>
+              <span class="tr__state"><span class="tr__event mono">{s.event}</span>{s.title}</span>
               <span class="tr__org">{s.org}</span>
               <span class="tr__time">{s.from === s.to ? s.from : `${s.from} bis ${s.to}`}</span>
               <span class={`tr__status tr__status--${s.status}`}>{s.status}</span>
@@ -111,11 +108,6 @@ const fmtMonth = (d: string) => {
     <ul class="loops__grid">
       {focus.map((f, i) => (
         <li class="loop" data-reveal="up" data-delay={String(i * 0.05)}>
-          <svg class="loop__icon" viewBox="0 0 64 48" aria-hidden="true">
-            <path class="loop__arc" d="M20 30 C 6 30, 6 6, 32 6 C 58 6, 58 30, 44 30" />
-            <path class="loop__head" d="M38 25 L44 30 L38 35" />
-            <rect class="loop__node" x="14" y="26" width="36" height="18" rx="9" />
-          </svg>
           <h3 class="loop__title">{f.title}</h3>
           <p class="loop__text">{f.text}</p>
         </li>

@@ -35,6 +35,8 @@ export type Project = {
   outcome: string;
   link?: { label: string; href: string };
   image?: 'innotrans' | 'sparmahl';
+  /** Echte Messwerte als Balken (nur wo vorhanden) */
+  chart?: { title: string; unit: string; bars: { label: string; value: number }[]; note: string };
 };
 
 export const site = {
@@ -56,9 +58,9 @@ export const site = {
   intro:
     'Ich bin Wirtschaftswissenschaftler und baue Systeme, die Arbeit erledigen, während niemand hinsieht: Workflows, lokale Sprachmodelle, Datenmodelle.',
   about: [
-    'Meinen Bachelor in Wirtschaftswissenschaften habe ich 2024 an der TU Dortmund abgeschlossen. Heute studiere ich im Master Digitalisierungsmanagement an der FernUniversität in Hagen.',
     'Als Co-Founder von SparMahl habe ich eine KI-App bis in den App Store gebracht: Nutzerforschung, EXIST-Antrag, Launch, Pitches. Bei W&S Technik treibe ich seit 2023 die Digitalisierung voran, vom KPI-Framework über SAP Ariba bis zur internen KI-Plattform WUSGPT.',
     'Daneben automatisiere ich eine Immobilienverwaltung mit selbst gehosteter Infrastruktur: n8n, FreeScout, Paperless und lokale Sprachmodelle auf eigener Hardware. Keine Cloud dazwischen, keine Daten außer Haus.',
+    'Meinen Bachelor in Wirtschaftswissenschaften habe ich 2024 an der TU Dortmund abgeschlossen. Heute studiere ich im Master Digitalisierungsmanagement an der FernUniversität in Hagen.',
   ],
 };
 
@@ -100,7 +102,7 @@ export const stations: Station[] = [
     from: '2023',
     to: '2025',
     status: 'abgeschlossen',
-    event: 'gruendung',
+    event: 'gründung',
     summary: 'KI-App für Supermarktangebote und Rezepte, gefördert durch das Gründungsstipendium.NRW, mit Release im App Store.',
     points: [
       'Positionierung und Go-to-Market',
@@ -218,7 +220,6 @@ export const projects: Project[] = [
     facts: [
       { value: '24/7', label: 'Workflows ohne manuellen Eingriff' },
       { value: '100 %', label: 'selbst gehostet' },
-      { value: '4', label: 'Bausteine: FreeScout, n8n, Paperless, Docker' },
     ],
     context:
       'Eine Hausverwaltung lebt von E-Mails, Briefen und Rückfragen. Vieles davon ist wiederkehrend, aber sensibel: Mieterdaten gehören nicht in beliebige Cloud-Dienste.',
@@ -329,6 +330,16 @@ export const projects: Project[] = [
       'Hardwaretelemetrie und Benchmarks landen in einem gemeinsamen SQLite-Schema und werden per Join ausgewertet.',
     ],
     outcome: 'Ein 27B-Modell läuft mit langem Kontext im Alltag auf einer handelsüblichen Grafikkarte.',
+    chart: {
+      title: 'Durchsatz bei 28k Kontext, relativ zu ohne MTP',
+      unit: '×',
+      bars: [
+        { label: 'ohne MTP', value: 1 },
+        { label: 'MTP, 16 GB VRAM', value: 2 },
+        { label: 'MTP, 24 GB VRAM', value: 1.33 },
+      ],
+      note: 'Auf 16 GB verdoppelt MTP den Durchsatz. Auf einer vollständig residenten 24-GB-Karte bringt derselbe Hebel nur ein Drittel davon.',
+    },
   },
 ];
 

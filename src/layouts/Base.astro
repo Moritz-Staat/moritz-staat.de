@@ -98,7 +98,7 @@ const nav = [
         {nav.map((n) => <li><a href={n.href} data-menu-link>{n.label}</a></li>)}
         <li><a href={site.cv} target="_blank" rel="noopener" data-menu-link>Lebenslauf</a></li>
       </ul>
-      <p class="menu__meta">{site.email}</p>
+      <p class="menu__meta"><a href={`mailto:${site.email}`}>{site.email}</a></p>
     </nav>
 
     <main id="main" tabindex="-1">

@@ -45,7 +45,7 @@ function build(l: Layout) {
       const y1 = a.y + a.h / 2, y2 = b.y - b.h / 2, c = (y1 + y2) / 2;
       d = `M ${a.x} ${y1} C ${a.x} ${c} ${b.x} ${c} ${b.x} ${y2}`;
       route += ` L ${a.x} ${y1} C ${a.x} ${c} ${b.x} ${c} ${b.x} ${y2} L ${b.x} ${b.y}`;
-      mid = [(a.x + b.x) / 2, c];
+      mid = [300, c];
     }
     edges.push({ d, lx: mid[0], ly: mid[1], event: b.event, year: b.sub });
   }
@@ -99,7 +99,7 @@ const variants = [
             </>
           );
           return (
-            <a href={n.href} class={`node${n.open ? ' node--open' : ''}`} data-half={l.vertical ? n.h / 2 : n.w / 2} data-node={i} data-node-id={n.id} data-node-label={n.open ? undefined : n.label}>{inner}</a>
+            <a href={n.href} aria-label={n.open ? 'Nächster Zustand offen: Kontakt' : `${n.label} ${n.sub}`} class={`node${n.open ? ' node--open' : ''}`} data-half={l.vertical ? n.h / 2 : n.w / 2} data-node={i} data-node-id={n.id} data-node-label={n.open ? undefined : n.label}>{inner}</a>
           );
         })}
       </g>

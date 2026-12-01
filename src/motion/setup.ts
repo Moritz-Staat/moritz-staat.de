@@ -108,7 +108,22 @@ function menu() {
   });
 }
 
+// Fokus im Header holt ihn zurück; ein Klick auf einen Graph-Knoten öffnet die zugehörige Station.
+function helpers() {
+  document.addEventListener('focusin', (e) => {
+    if ((e.target as HTMLElement).closest('.frame')) document.documentElement.classList.remove('frame-away');
+  });
+  document.addEventListener('click', (e) => {
+    const a = (e.target as Element).closest('a');
+    const href = a?.getAttribute('href') || '';
+    if (!href.startsWith('#station-')) return;
+    const row = document.querySelector<HTMLElement>(href);
+    row?.querySelector('details')?.setAttribute('open', '');
+  }, true);
+}
+
 export function setupMotion() {
+  helpers();
   document.documentElement.classList.add('at-top');
   onPage(() => {
     const h = document.documentElement.classList;
