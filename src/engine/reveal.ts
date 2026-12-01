@@ -51,16 +51,16 @@ function blockTween(el: HTMLElement, paused: boolean) {
   const kind = el.dataset.reveal || 'up';
   const delay = parseFloat(el.dataset.delay || '0');
   const from: gsap.TweenVars =
-    kind === 'fade' ? { autoAlpha: 0 }
-    : kind === 'clip' ? { clipPath: 'inset(100% 0% 0% 0%)', autoAlpha: 1 }
-    : kind === 'scale' ? { scale: 1.15, clipPath: 'inset(12% 12% 12% 12%)', autoAlpha: 1 }
-    : { y: 48, autoAlpha: 0 };
+    kind === 'fade' ? { opacity: 0 }
+    : kind === 'clip' ? { clipPath: 'inset(100% 0% 0% 0%)', opacity: 1 }
+    : kind === 'scale' ? { scale: 1.15, clipPath: 'inset(12% 12% 12% 12%)', opacity: 1 }
+    : { y: 48, opacity: 0 };
   const to: gsap.TweenVars = kind === 'clip' || kind === 'scale' ? { clipPath: 'inset(0% 0% 0% 0%)', scale: 1 } : {};
   gsap.set(el, { visibility: 'visible' });
   return gsap.fromTo(el, from, {
     ...to,
     y: 0,
-    autoAlpha: 1,
+    opacity: 1,
     duration: kind === 'fade' ? 1 : 1.3,
     ease: ease.out,
     delay,
@@ -69,10 +69,25 @@ function blockTween(el: HTMLElement, paused: boolean) {
   });
 }
 
+// Fokus deckt sofort auf: Wer per Tastatur in einen noch nicht eingeblendeten Block springt,
+// sieht ihn fertig. Blöcke sind nie visibility: hidden, also immer fokussierbar und im Accessibility-Tree.
+let focusWired = false;
+function wireFocus() {
+  if (focusWired) return;
+  focusWired = true;
+  document.addEventListener('focusin', (e) => {
+    const el = (e.target as HTMLElement).closest<HTMLElement>('[data-reveal]');
+    if (!el) return;
+    gsap.getTweensOf(el).forEach((t) => t.progress(1));
+    gsap.set(el, { opacity: 1, y: 0, scale: 1, clipPath: 'none' });
+  });
+}
+
 /** Wire every reveal inside `root`. Returns the intro timeline (paused) for the page entrance. */
 export function initReveals(root: ParentNode = document) {
   const intro = gsap.timeline({ paused: true });
   if (prefersReducedMotion()) return intro;
+  wireFocus();
 
   root.querySelectorAll<HTMLElement>('[data-split]').forEach((el) => {
     const isIntro = el.hasAttribute('data-intro');
