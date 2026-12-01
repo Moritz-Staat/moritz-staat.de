@@ -33,16 +33,20 @@ Der Graph ist zugleich Inhalt (Stationen in Reihenfolge), Navigation (letzter Kn
 
 ## Art Direction
 
-**Palette** (Schaltschrank: RAL 7035 Lichtgrau, Signal-Orange der Meldeleuchte):
+**Palette** (Dezember 2026 überarbeitet: Papierweiß und Tinte, Signal im Tannengrün aus dem Porträt). Zwei Farbschemata, Standard folgt dem System, Wahl über den Schalter „Dunkel“ in `localStorage.theme`.
 
-| Rolle | Wert | Einsatz |
-|---|---|---|
-| ground | `#D9DCD5` | Fläche, Lichtgrau |
-| paper | `#ECEEE9` | inaktive Knoten, Tabellenzeilen im Hover |
-| ink | `#101311` | Text, Linien, Vorhang |
-| muted | `#4A514B` | Sekundärtext (5,9:1 auf ground) |
-| line | `rgb(16 19 17 / 0.16)` | Haarlinien, inaktive Kanten |
-| signal | `#FF4D1A` | nur „aktiver Zustand“: Token, geschaltete Knoten, Fokus. Text darauf immer ink (5,6:1) |
+| Rolle | Token | Hell | Dunkel | Einsatz |
+|---|---|---|---|---|
+| ground | `--c-bg` | `#F3F2EE` | `#0E1211` | Fläche |
+| paper | `--c-paper` | `#FBFAF7` | `#161C1A` | inaktive Knoten, Projektband, Zeilen im Hover |
+| ink | `--c-fg` | `#111413` | `#E8EBE7` | Text, Linien (16,5:1 / 15,7:1) |
+| muted | `--c-muted` | `#545B56` | `#9AA39E` | Sekundärtext (6,2:1 / 7,3:1) |
+| line | `--c-line` | ink 16 % | ink 16 % | Haarlinien, inaktive Kanten |
+| signal | `--c-accent` | `#2B6A52` | `#8CCBB0` | nur „aktiver Zustand“: Token, geschaltete Knoten, Fokus (5,7:1 / 10,1:1) |
+| auf Signal | `--c-on-accent` | `#FFFFFF` | `#0E1211` | Text auf Signal. Nie ink: ink auf Grün hat nur 2,9:1 |
+| umgeschaltet | `--c-inv-*` | Tinte-Fläche, Signal `#8CCBB0` | helle Fläche `#DCE1DD`, Signal `#2B6A52` | Menü und Abschluss: der Gegenzustand der Seite |
+
+Feste Farbwerte im CSS sind verboten, alles läuft über Tokens, sonst bricht der Dunkelmodus.
 
 **Typo:** Supreme (Fontshare) für Display und Text, 400/500/700/800. Martian Mono (Google, Breitenachse) nur für Ereignisnamen und Zustandsanzeigen, also Dinge, die im echten Automaten Code wären. Display-Tracking −0.045em, Zeilenabstand 0.86.
 
@@ -72,7 +76,7 @@ Projektseiten: Titel, Meta, Pipeline als zweite Signature (Token läuft beim Scr
 
 - Name in riesiger Grotesk über einem Diagramm: Ein generisches Modell hätte ein Raster aus Karten gebaut. Hier ist das Diagramm der Inhalt.
 - Mono für jedes kleine Label wäre Template-Chrome: Mono nur dort, wo es im Automaten Code wäre (Ereignisse, Zustandsname).
-- Orange-auf-Grau statt Grün-auf-Schwarz: Lichtgrau und Signalfarbe kommen aus dem Schaltschrank, nicht aus dem KI-Standard.
+- Tannengrün auf Papier statt Neongrün auf Schwarz: Das Grün ist gedeckt, kommt aus dem Porträt und markiert nur den aktiven Zustand.
 
 ## Ruhezustand
 

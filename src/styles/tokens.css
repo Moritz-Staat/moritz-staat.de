@@ -11,13 +11,23 @@
 @font-face { font-family: 'Supreme Fallback'; src: local('Arial'); size-adjust: 97%; ascent-override: 96%; descent-override: 24%; }
 
 :root {
-  --c-bg: #d9dcd5;
-  --c-paper: #eceee9;
-  --c-fg: #101311;
-  --c-muted: #4a514b;
-  --c-line: rgb(16 19 17 / 0.16);
-  --c-accent: #ff4d1a;
-  --c-curtain: var(--c-fg);
+  color-scheme: light;
+  /* Hell (Standard). Signal = Porträt-Grün, nur für den aktuellen Zustand. */
+  --c-bg: #f3f2ee;
+  --c-paper: #fbfaf7;
+  --c-fg: #111413;
+  --c-muted: #545b56;
+  --c-line: rgb(17 20 19 / 0.16);
+  --c-accent: #2b6a52;
+  --c-on-accent: #ffffff;
+  /* Umgeschaltete Flächen (Menü, Abschluss): Gegenzustand der Seite */
+  --c-inv-bg: #111413;
+  --c-inv-fg: #f3f2ee;
+  --c-inv-muted: #a8afaa;
+  --c-inv-line: rgb(243 242 238 / 0.22);
+  --c-inv-accent: #8ccbb0;
+  --c-on-inv-accent: #111413;
+  --c-curtain: var(--c-inv-bg);
 
   --f-display: 'Supreme', 'Supreme Fallback', system-ui, sans-serif;
   --f-body: 'Supreme', 'Supreme Fallback', system-ui, sans-serif;
@@ -47,4 +57,42 @@
   --z-cursor: 80;
   --z-curtain: 90;
   --z-loader: 100;
+}
+
+/* Dunkel: ausdrücklich gewählt (data-theme) oder Systemeinstellung ohne Wahl */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --c-bg: #0e1211;
+  --c-paper: #161c1a;
+  --c-fg: #e8ebe7;
+  --c-muted: #9aa39e;
+  --c-line: rgb(232 235 231 / 0.16);
+  --c-accent: #8ccbb0;
+  --c-on-accent: #0e1211;
+  --c-inv-bg: #dce1dd;
+  --c-inv-fg: #0e1211;
+  --c-inv-muted: #48504b;
+  --c-inv-line: rgb(14 18 17 / 0.2);
+  --c-inv-accent: #2b6a52;
+  --c-on-inv-accent: #f3f2ee;
+  --c-curtain: #1d2522;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --c-bg: #0e1211;
+    --c-paper: #161c1a;
+    --c-fg: #e8ebe7;
+    --c-muted: #9aa39e;
+    --c-line: rgb(232 235 231 / 0.16);
+    --c-accent: #8ccbb0;
+    --c-on-accent: #0e1211;
+    --c-inv-bg: #dce1dd;
+    --c-inv-fg: #0e1211;
+    --c-inv-muted: #48504b;
+    --c-inv-line: rgb(14 18 17 / 0.2);
+    --c-inv-accent: #2b6a52;
+    --c-on-inv-accent: #f3f2ee;
+    --c-curtain: #1d2522;
+  }
 }

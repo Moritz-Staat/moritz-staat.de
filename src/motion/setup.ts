@@ -4,6 +4,7 @@ import { setTransition, onScroll, onPage, stopScroll, startScroll, ease, isTouch
 import { startGraph } from './graph';
 import { startReadout } from './readout';
 import { startPipelines } from './pipeline';
+import { startTheme } from './theme';
 
 // Übergang „schalten“: eine Signallinie zieht quer, dann klappt die Fläche von ihr aus auf.
 function transition() {
@@ -123,6 +124,7 @@ function helpers() {
 }
 
 export function setupMotion() {
+  startTheme();
   helpers();
   document.documentElement.classList.add('at-top');
   onPage(() => {

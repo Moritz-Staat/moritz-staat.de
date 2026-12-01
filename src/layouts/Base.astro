@@ -44,7 +44,8 @@ const nav = [
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <meta name="author" content={site.name} />
-    <meta name="theme-color" content="#d9dcd5" />
+    <meta name="theme-color" content="#f3f2ee" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0e1211" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta property="og:type" content="website" />
@@ -62,6 +63,25 @@ const nav = [
     <link rel="preload" href="/fonts/supreme-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <slot name="head" />
     <script is:inline>
+      // Farbschema vor dem ersten Paint setzen: gespeicherte Wahl (localStorage.theme), sonst System.
+      (function () {
+        var d = document.documentElement, mq = matchMedia('(prefers-color-scheme: dark)');
+        function apply() {
+          var t = null;
+          try { t = localStorage.getItem('theme'); } catch (e) {}
+          var dark = t === 'dark' || (t !== 'light' && mq.matches);
+          d.dataset.theme = dark ? 'dark' : 'light';
+          document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.setAttribute('content', dark ? '#0e1211' : '#f3f2ee'); });
+          document.querySelectorAll('[data-theme-toggle]').forEach(function (b) { b.setAttribute('aria-checked', dark ? 'true' : 'false'); });
+        }
+        apply();
+        if (!window.__theme) {
+          window.__theme = apply;
+          document.addEventListener('astro:after-swap', apply);
+          document.addEventListener('astro:page-load', apply);
+          mq.addEventListener('change', apply);
+        }
+      })();
       document.documentElement.classList.add('js');
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
     </script>
@@ -78,13 +98,19 @@ const nav = [
       <a class="frame__brand" href="/" aria-label="Moritz Staat, zur Startseite">
         <span class="frame__dot" aria-hidden="true"></span>Moritz Staat
       </a>
-      <nav class="frame__nav" aria-label="Hauptnavigation">
-        <ul>
-          {nav.map((n) => <li><a class="switch" href={n.href}>{n.label}</a></li>)}
-          <li><a class="switch" href={site.cv} target="_blank" rel="noopener">Lebenslauf</a></li>
-        </ul>
-      </nav>
-      <button class="frame__menu" type="button" aria-expanded="false" aria-controls="menu" data-menu-open>Menü</button>
+      <div class="frame__end">
+        <nav class="frame__nav" aria-label="Hauptnavigation">
+          <ul>
+            {nav.map((n) => <li><a class="switch" href={n.href}>{n.label}</a></li>)}
+            <li><a class="switch" href={site.cv} target="_blank" rel="noopener">Lebenslauf</a></li>
+          </ul>
+        </nav>
+        <button class="mode" type="button" role="switch" aria-checked="false" data-theme-toggle>
+          <span class="mode__track" aria-hidden="true"><span class="mode__knob"></span></span>
+          <span class="mode__label">Dunkel</span>
+        </button>
+        <button class="frame__menu" type="button" aria-expanded="false" aria-controls="menu" data-menu-open>Menü</button>
+      </div>
     </header>
 
     <div class="readout" aria-hidden="true">
