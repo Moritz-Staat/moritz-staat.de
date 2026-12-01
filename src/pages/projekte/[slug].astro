@@ -1,0 +1,91 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Pipeline from '../../components/Pipeline.astro';
+import Footer from '../../components/Footer.astro';
+import { projects } from '../../data/site';
+import innotrans from '../../assets/innotrans.jpg';
+import sparmahl from '../../assets/sparmahl.png';
+
+export function getStaticPaths() {
+  return projects.map((p, i) => ({ params: { slug: p.slug }, props: { p, next: projects[(i + 1) % projects.length], i } }));
+}
+const { p, next, i } = Astro.props;
+const images = {
+  innotrans: { src: innotrans, alt: 'Moritz Staat neben dem Quiz-Automaten „Chris-O-Mat“ am Messestand der W&S Technik auf der InnoTrans' },
+  sparmahl: { src: sparmahl, alt: 'Logo der App SparMahl' },
+};
+const img = p.image ? images[p.image] : null;
+---
+<Base title={p.title} description={`${p.summary} ${p.kicker}, ${p.years}.`} state={p.slug}>
+  <article class="case" data-state={p.slug}>
+    <header class="case__head">
+      <a class="case__back switch" href="/#projekte">Alle Workflows</a>
+      <p class="case__index mono">workflow {String(i + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}</p>
+      <h1 class="case__title" data-split="chars" data-intro>{p.title}</h1>
+      <p class="case__summary" data-reveal="up" data-intro data-delay="0.3">{p.summary}</p>
+      <dl class="case__meta" data-reveal="fade" data-intro data-delay="0.45">
+        <div><dt>Rolle</dt><dd>{p.role}</dd></div>
+        <div><dt>Zeitraum</dt><dd>{p.years}</dd></div>
+        <div><dt>Werkzeuge</dt><dd>{p.stack.join(', ')}</dd></div>
+        {p.link && <div><dt>Link</dt><dd><a class="ilink" href={p.link.href} target="_blank" rel="noopener">{p.link.label}</a></dd></div>}
+      </dl>
+    </header>
+
+    <section class="case__run" data-case-run aria-labelledby="run-h">
+      <div class="case__run-stage">
+        <h2 id="run-h" class="case__run-title mono">ausführung</h2>
+        <div class="case__now" data-now aria-hidden="true">
+          <span class="case__now-idx mono" data-now-idx>schritt 1 von {p.pipeline.length}</span>
+          <span class="case__now-label" data-now-label>{p.pipeline[0].label}</span>
+          <span class="case__now-note" data-now-note>{p.pipeline[0].note}</span>
+        </div>
+        <Pipeline steps={p.pipeline} size="l" label={`Verarbeitungskette ${p.title}`} />
+      </div>
+    </section>
+
+    <section class="case__facts" aria-label="Zahlen">
+      {p.facts.map((f) => (
+        <div class="fact" data-reveal="up">
+          <span class="fact__v">{f.value}</span>
+          <span class="fact__l">{f.label}</span>
+        </div>
+      ))}
+    </section>
+
+    <section class="case__body">
+      <div class="case__block" data-state="kontext">
+        <h2 class="case__h">Kontext</h2>
+        <p class="case__p case__p--lead" data-reveal="up">{p.context}</p>
+      </div>
+      <div class="case__block">
+        <h2 class="case__h">Idee</h2>
+        <p class="case__p" data-reveal="up">{p.idea}</p>
+      </div>
+      {img && (
+        <figure class={`case__figure case__figure--${p.image}`} data-reveal="clip">
+          <Image src={img.src} alt={img.alt} widths={[480, 800, 1200]} sizes="(max-width: 767px) 92vw, 50vw" loading="lazy" />
+        </figure>
+      )}
+      <div class="case__block">
+        <h2 class="case__h">Umsetzung</h2>
+        <ul class="case__list">
+          {p.craft.map((c) => <li data-reveal="up">{c}</li>)}
+        </ul>
+      </div>
+      <div class="case__block">
+        <h2 class="case__h">Ergebnis</h2>
+        <p class="case__p" data-reveal="up">{p.outcome}</p>
+      </div>
+    </section>
+
+    <nav class="case__next" aria-label="Nächstes Projekt">
+      <a href={`/projekte/${next.slug}/`} class="next" data-run>
+        <span class="next__event mono">übergang</span>
+        <span class="next__label">Nächster Workflow</span>
+        <span class="next__title">{next.title}</span>
+      </a>
+    </nav>
+  </article>
+  <Footer slot="footer" />
+</Base>

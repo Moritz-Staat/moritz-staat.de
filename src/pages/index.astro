@@ -1,0 +1,141 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import StateGraph from '../components/StateGraph.astro';
+import Pipeline from '../components/Pipeline.astro';
+import Footer from '../components/Footer.astro';
+import { site, stations, projects, focus, notes } from '../data/site';
+import portrait from '../assets/portrait-bw.jpg';
+
+const table = ['abitur', 'bsc', 'wus', 'sparmahl', 'msc', 'immo'].map((id) => stations.find((s) => s.id === id)!).reverse();
+const fmtMonth = (d: string) => {
+  const [y, m] = d.split('-');
+  const months = ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'];
+  return `${months[+m - 1]} ${y}`;
+};
+---
+<Base state="start">
+  <section class="hero" data-state="start" data-hero>
+    <div class="hero__stage">
+      <div class="hero__head">
+        <h1 class="hero__name" aria-label="Moritz Staat">
+          <span class="hero__line" data-split="chars" data-intro>Moritz</span>
+          <span class="hero__line hero__line--2" data-split="chars" data-intro data-delay="0.08">Staat</span>
+        </h1>
+        <div class="hero__aside">
+          <p class="hero__gloss" data-reveal="fade" data-intro data-delay="0.5">
+            <span class="mono">Staat</span>, englisch <em>state</em>: der Zustand eines Systems.
+          </p>
+          <p class="hero__intro" data-reveal="up" data-intro data-delay="0.6">{site.intro}</p>
+          <p class="hero__role" data-reveal="fade" data-intro data-delay="0.75">{site.role}, {site.place}</p>
+        </div>
+      </div>
+      <div class="hero__graph" data-reveal="fade" data-intro data-delay="0.35">
+        <StateGraph />
+      </div>
+      <p class="hero__hint" aria-hidden="true"><span class="hero__hint-bar"></span>Scrollen schaltet weiter</p>
+    </div>
+  </section>
+
+  <section class="about" id="ueber-mich" data-state="über_mich" aria-labelledby="about-h">
+    <div class="about__media" data-reveal="clip">
+      <Image src={portrait} alt="Porträt von Moritz Staat, lachend vor schwarzem Hintergrund" widths={[480, 720, 960]} sizes="(max-width: 767px) 80vw, 34vw" loading="lazy" />
+      <span class="about__tag mono" aria-hidden="true">zustand: aktiv</span>
+    </div>
+    <div class="about__text">
+      <h2 id="about-h" class="sec-title" data-split="lines">Wirtschaft verstehen, Abläufe automatisieren.</h2>
+      {site.about.map((p, i) => <p class="about__p" data-reveal="up" data-delay={String(i * 0.06)}>{p}</p>)}
+    </div>
+  </section>
+
+  <section class="table-sec" id="stationen" data-state="stationen" aria-labelledby="stationen-h">
+    <header class="sec-head">
+      <h2 id="stationen-h" class="sec-title" data-split="lines">Übergangstabelle</h2>
+      <p class="sec-lead">Jede Station ist ein Zustand, jeder Wechsel hat einen Auslöser. Neueste oben.</p>
+    </header>
+    <ol class="transitions">
+      <li class="transitions__head" aria-hidden="true">
+        <span>Ereignis</span><span>Zustand</span><span>Organisation</span><span>Zeitraum</span>
+      </li>
+      {table.map((s) => (
+        <li class="tr" data-reveal="up">
+          <details class="tr__details">
+            <summary class="tr__row">
+              <span class="tr__event mono">{s.event}</span>
+              <span class="tr__state">{s.title}</span>
+              <span class="tr__org">{s.org}</span>
+              <span class="tr__time">{s.from === s.to ? s.from : `${s.from} bis ${s.to}`}</span>
+              <span class={`tr__status tr__status--${s.status}`}>{s.status}</span>
+              <span class="tr__toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="tr__body">
+              <p>{s.summary}</p>
+              {s.points.length > 0 && <ul>{s.points.map((p) => <li>{p}</li>)}</ul>}
+            </div>
+          </details>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="work" id="projekte" data-state="projekte" aria-labelledby="projekte-h">
+    <header class="sec-head sec-head--work">
+      <h2 id="projekte-h" class="sec-title" data-split="lines">Workflows, die laufen</h2>
+      <p class="sec-lead">Fünf Projekte, jedes mit seiner echten Verarbeitungskette.</p>
+    </header>
+    <ol class="work__list">
+      {projects.map((p, i) => (
+        <li class="wf" data-reveal="up" style={`--n:${i}`}>
+          <a class="wf__link" href={`/projekte/${p.slug}/`} data-run>
+            <span class="wf__index mono">{String(i + 1).padStart(2, '0')}</span>
+            <span class="wf__title">{p.title}</span>
+            <span class="wf__kicker">{p.kicker}, {p.years}</span>
+            <span class="wf__summary">{p.summary}</span>
+            <span class="wf__go" aria-hidden="true"><span class="wf__go-text">Ausführen</span><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg></span>
+          </a>
+          <Pipeline steps={p.pipeline} label={`Verarbeitungskette ${p.title}`} />
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="loops" id="themen" data-state="dauerzustände" aria-labelledby="themen-h">
+    <header class="sec-head">
+      <h2 id="themen-h" class="sec-title" data-split="lines">Dauerzustände</h2>
+      <p class="sec-lead">Themen, die sich selbst wieder auslösen.</p>
+    </header>
+    <ul class="loops__grid">
+      {focus.map((f, i) => (
+        <li class="loop" data-reveal="up" data-delay={String(i * 0.05)}>
+          <svg class="loop__icon" viewBox="0 0 64 48" aria-hidden="true">
+            <path class="loop__arc" d="M20 30 C 6 30, 6 6, 32 6 C 58 6, 58 30, 44 30" />
+            <path class="loop__head" d="M38 25 L44 30 L38 35" />
+            <rect class="loop__node" x="14" y="26" width="36" height="18" rx="9" />
+          </svg>
+          <h3 class="loop__title">{f.title}</h3>
+          <p class="loop__text">{f.text}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="log" id="notizen" data-state="log" aria-labelledby="log-h">
+    <header class="sec-head">
+      <h2 id="log-h" class="sec-title" data-split="lines">Log</h2>
+      <p class="sec-lead">Notizen, zuerst auf <a class="ilink" href={site.socials[0].href} target="_blank" rel="noopener">LinkedIn</a> erschienen.</p>
+    </header>
+    <ol class="log__list">
+      {notes.map((n) => (
+        <li class="log__entry" data-reveal="up">
+          <time class="log__time mono" datetime={n.date}>{fmtMonth(n.date)}</time>
+          <div class="log__body">
+            <h3 class="log__title">{n.title}</h3>
+            <p>{n.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <Footer slot="footer" />
+</Base>

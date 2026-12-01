@@ -45,7 +45,7 @@ export const site = {
   coords: '51.51° N · 7.47° O',
   url: 'https://www.moritz-staat.de',
   description:
-    'Moritz Staat, Wirtschaftswissenschaftler aus Dortmund: lokale Sprachmodelle, Workflow-Automatisierung und Digitalisierung von Firmen, die nicht aus der Softwarebranche kommen.',
+    'Moritz Staat, Wirtschaftswissenschaftler aus Dortmund: lokale Sprachmodelle, Workflow-Automatisierung und Digitalisierung jenseits der Softwarebranche.',
   email: 'moritz@moritz-staat.de',
   cv: '/Lebenslauf_Moritz_Staat.pdf',
   socials: [

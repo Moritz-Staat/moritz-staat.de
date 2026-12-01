@@ -1,0 +1,115 @@
+---
+// Der Zustandsgraph der Laufbahn. Zwei Ausrichtungen (quer für Desktop, hoch für Telefone),
+// beide aus denselben Daten. Der Treiber in src/motion/graph.ts liest data-at und den Pfad [data-route].
+import { stations } from '../data/site';
+
+type N = { id: string; label: string; sub: string; event: string; href?: string; open?: boolean };
+const order = ['abitur', 'bsc', 'wus', 'sparmahl', 'msc', 'immo'];
+const short: Record<string, string> = {
+  abitur: 'Abitur', bsc: 'B.Sc.', wus: 'W&S Technik', sparmahl: 'SparMahl', msc: 'M.Sc.', immo: 'Hausverwaltung',
+};
+const nodes: N[] = order.map((id) => {
+  const s = stations.find((x) => x.id === id)!;
+  return { id, label: short[id], sub: s.from, event: s.event };
+});
+nodes.push({ id: 'next', label: 'Nächster Zustand', sub: 'offen', event: 'kontakt', href: '#kontakt', open: true });
+
+type Layout = { w: number; h: number; pos: [number, number][]; vertical: boolean };
+const layouts: Record<'wide' | 'tall', Layout> = {
+  wide: { w: 1400, h: 470, vertical: false, pos: [[95, 370], [300, 260], [520, 370], [745, 225], [955, 340], [1150, 205], [1300, 95]] },
+  tall: { w: 390, h: 980, vertical: true, pos: [[105, 60], [270, 190], [110, 325], [275, 460], [110, 595], [275, 730], [195, 890]] },
+};
+
+const pillW = (n: N, vertical: boolean) => Math.max(vertical ? 104 : 118, n.label.length * (vertical ? 10.5 : 12.4) + 44);
+const PH = 50;
+
+function build(l: Layout) {
+  const geo = nodes.map((n, i) => {
+    const [x, y] = l.pos[i];
+    const w = pillW(n, l.vertical);
+    return { ...n, x, y, w, h: PH };
+  });
+  const edges: { d: string; lx: number; ly: number; event: string; year: string }[] = [];
+  let route = `M ${geo[0].x} ${geo[0].y}`;
+  for (let i = 0; i < geo.length - 1; i++) {
+    const a = geo[i];
+    const b = geo[i + 1];
+    let d: string;
+    let mid: [number, number];
+    if (!l.vertical) {
+      const x1 = a.x + a.w / 2, x2 = b.x - b.w / 2, c = (x1 + x2) / 2;
+      d = `M ${x1} ${a.y} C ${c} ${a.y} ${c} ${b.y} ${x2} ${b.y}`;
+      route += ` L ${x1} ${a.y} C ${c} ${a.y} ${c} ${b.y} ${x2} ${b.y} L ${b.x} ${b.y}`;
+      mid = [c, (a.y + b.y) / 2];
+    } else {
+      const y1 = a.y + a.h / 2, y2 = b.y - b.h / 2, c = (y1 + y2) / 2;
+      d = `M ${a.x} ${y1} C ${a.x} ${c} ${b.x} ${c} ${b.x} ${y2}`;
+      route += ` L ${a.x} ${y1} C ${a.x} ${c} ${b.x} ${c} ${b.x} ${y2} L ${b.x} ${b.y}`;
+      mid = [(a.x + b.x) / 2, c];
+    }
+    edges.push({ d, lx: mid[0], ly: mid[1], event: b.event, year: b.sub });
+  }
+  return { geo, edges, route };
+}
+const wide = build(layouts.wide);
+const tall = build(layouts.tall);
+const variants = [
+  { key: 'wide', l: layouts.wide, g: wide },
+  { key: 'tall', l: layouts.tall, g: tall },
+];
+---
+<figure class="graph" data-graph>
+  {variants.map(({ key, l, g }) => (
+    <svg
+      class={`graph__svg graph__svg--${key}`}
+      viewBox={`0 0 ${l.w} ${l.h}`}
+      role="group"
+      aria-labelledby={`graph-title-${key}`}
+      data-graph-svg
+    >
+      <title id={`graph-title-${key}`}>Zustandsgraph der Laufbahn: Abitur, Bachelor, W&S Technik, SparMahl, Master, Hausverwaltung, nächster Zustand</title>
+      <g class="graph__edges">
+        {g.edges.map((e) => <path class="edge" d={e.d} />)}
+      </g>
+      <path class="route" d={g.route} data-route />
+      <path class="route route--lit" d={g.route} data-route-lit />
+      <g class="graph__events" aria-hidden="true">
+        {g.edges.map((e, i) => {
+          const w = e.event.length * (l.vertical ? 8.6 : 10) + 22;
+          return (
+            <g class="event" data-edge={i + 1} transform={`translate(${e.lx} ${e.ly})`}>
+              <rect class="event__bg" x={-w / 2} y="-14" width={w} height="26" />
+              <text class="event__text" x="0" y="0">{e.event}</text>
+            </g>
+          );
+        })}
+      </g>
+      <g class="graph__packets" aria-hidden="true" data-packets>
+        <circle r="6" /><circle r="6" /><circle r="6" />
+      </g>
+      <g class="graph__nodes">
+        {g.geo.map((n, i) => {
+          const inner = (
+            <>
+              <rect class="node__pill" x={n.x - n.w / 2} y={n.y - n.h / 2} width={n.w} height={n.h} rx={n.h / 2} />
+              <text class="node__label" x={n.x} y={n.y + 2}>{n.label}</text>
+              {l.vertical
+                ? <text class={`node__sub ${n.x > 200 ? 'node__sub--l' : 'node__sub--r'}`} x={n.x > 200 ? n.x - n.w / 2 - 12 : n.x + n.w / 2 + 12} y={n.y + 1}>{n.sub}</text>
+                : <text class="node__sub" x={n.x} y={n.y + n.h / 2 + 20}>{n.sub}</text>}
+            </>
+          );
+          return n.href ? (
+            <a href={n.href} class={`node node--open`} data-half={l.vertical ? n.h / 2 : n.w / 2} data-node={i} data-node-id={n.id} >{inner}</a>
+          ) : (
+            <g class="node" data-half={l.vertical ? n.h / 2 : n.w / 2} data-node={i} data-node-id={n.id} data-node-label={n.label}>{inner}</g>
+          );
+        })}
+      </g>
+      <circle class="beacon" r="9" data-beacon cx={g.geo[0].x} cy={g.geo[0].y} />
+      <circle class="token" r="9" data-token cx={g.geo[0].x} cy={g.geo[0].y} />
+    </svg>
+  ))}
+  <figcaption class="sr-only">
+    Stationen in Reihenfolge: Abitur 2019, B.Sc. an der TU Dortmund ab 2019, W&S Technik ab März 2023, SparMahl ab 2023, M.Sc. an der FernUniversität ab 2024, Hausverwaltung ab 2025. Der nächste Zustand ist offen.
+  </figcaption>
+</figure>

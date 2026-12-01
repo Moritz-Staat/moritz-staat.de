@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Unbekannter Zustand" description="Diese Adresse führt in keinen bekannten Zustand. Zurück zur Startseite von Moritz Staat." state="unbekannt">
+  <section class="lost" data-state="unbekannt">
+    <p class="lost__code mono" data-reveal="fade" data-intro>fehler 404</p>
+    <h1 class="lost__title" data-split="chars" data-intro>Unbekannter Zustand</h1>
+    <p class="lost__text" data-reveal="up" data-intro data-delay="0.3">Zu dieser Adresse führt kein Übergang. Vielleicht hat sich die Seite geändert, vielleicht ein Tippfehler.</p>
+    <svg class="lost__graph" viewBox="0 0 640 160" aria-hidden="true">
+      <path class="lost__edge" d="M 210 80 C 300 80, 330 80, 420 80" />
+      <rect class="lost__node lost__node--x" x="40" y="55" width="170" height="50" rx="25" />
+      <text x="125" y="82">404</text>
+      <rect class="lost__node" x="420" y="55" width="180" height="50" rx="25" />
+      <text x="510" y="82">start</text>
+    </svg>
+    <a class="lost__home pill-btn" href="/" data-fill><span class="pill-btn__fill" aria-hidden="true"></span><span>Zurück zum Start</span></a>
+  </section>
+</Base>

@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import LegalText from '../components/LegalText.astro';
+---
+<Base title="Impressum und Datenschutz" description="Impressum nach § 5 DDG und Datenschutzerklärung der Website von Moritz Staat, Dortmund." state="rechtliches">
+  <article class="legal" data-state="rechtliches">
+    <header class="legal__head">
+      <a class="case__back switch" href="/">Startseite</a>
+      <h1 class="legal__title" data-split="lines" data-intro>Impressum und Datenschutz</h1>
+      <p class="legal__lead">Pflichtangaben nach § 5 DDG und Informationen zur Verarbeitung personenbezogener Daten auf dieser Website.</p>
+    </header>
+    <div class="legal__body">
+      <LegalText />
+    </div>
+  </article>
+</Base>

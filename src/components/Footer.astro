@@ -1,0 +1,28 @@
+---
+import { site } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="finale" id="kontakt" data-state="kontakt">
+  <div class="finale__inner">
+    <p class="finale__event"><span class="mono">ereignis</span> nachricht_von_ihnen</p>
+    <h2 class="finale__title" data-split="lines">Nächster Zustand?</h2>
+    <p class="finale__lead">Ein Projekt, eine Frage, eine Stelle: Schreiben Sie mir. Ich antworte persönlich.</p>
+    <a class="finale__mail" href={`mailto:${site.email}`} data-fill>
+      <span class="finale__fill" aria-hidden="true"></span>
+      <span class="finale__mail-text">{site.email}</span>
+    </a>
+    <ul class="finale__links">
+      {site.socials.map((s) => (
+        <li><a href={s.href} target="_blank" rel="noopener"><span class="finale__k">{s.label}</span><span class="finale__v">{s.handle}</span></a></li>
+      ))}
+      <li><a href={site.cv} target="_blank" rel="noopener"><span class="finale__k">Lebenslauf</span><span class="finale__v">PDF herunterladen</span></a></li>
+    </ul>
+    <div class="finale__base">
+      <span>{site.place}, {site.coords}</span>
+      <span>© {year} {site.name}</span>
+      <a href="/rechtliches/#impressum">Impressum</a>
+      <a href="/rechtliches/#datenschutz">Datenschutz</a>
+      <span class="finale__colophon">Gesetzt in Supreme und Martian Mono. Gebaut mit Astro und GSAP.</span>
+    </div>
+  </div>
+</footer>

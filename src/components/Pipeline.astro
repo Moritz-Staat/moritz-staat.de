@@ -1,0 +1,15 @@
+---
+// Verarbeitungskette eines Projekts als kleiner Workflow. Echte Schritte aus src/data/site.ts.
+// data-pipeline wird von src/motion/pipeline.ts „ausgeführt“: Knoten schalten nacheinander.
+interface Props { steps: { label: string; note?: string }[]; size?: 's' | 'l'; label: string }
+const { steps, size = 's', label } = Astro.props;
+---
+<ol class={`pipe pipe--${size}`} data-pipeline aria-label={label}>
+  {steps.map((s, i) => (
+    <li class="pipe__step" style={`--i:${i}`}>
+      <span class="pipe__node">{s.label}</span>
+      {s.note && <span class="pipe__note">{s.note}</span>}
+      {i < steps.length - 1 && <span class="pipe__wire" aria-hidden="true"><span class="pipe__pulse"></span></span>}
+    </li>
+  ))}
+</ol>

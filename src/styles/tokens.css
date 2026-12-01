@@ -1,38 +1,46 @@
-/* DESIGN TOKENS: rewrite every value per project from the art-direction plan. The NAMES are the
-   contract the engine CSS uses; the neutral values only exist so the engine renders. */
-
+/* Design 3.0 · Zustandsautomat. Namen sind der Vertrag der Engine, Werte aus DESIGN.md. */
+@font-face { font-family: 'Supreme'; src: url('/fonts/supreme-400-normal.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Supreme'; src: url('/fonts/supreme-500-normal.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Supreme'; src: url('/fonts/supreme-700-normal.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Supreme'; src: url('/fonts/supreme-800-normal.woff2') format('woff2'); font-weight: 800; font-style: normal; font-display: swap; }
+@font-face {
+  font-family: 'Martian Mono'; src: url('/fonts/martian-mono-300_600-normal.woff2') format('woff2');
+  font-weight: 300 600; font-stretch: 75% 112.5%; font-style: normal; font-display: swap;
+}
+/* Fallback mit angeglichenen Metriken gegen Layoutsprünge */
+@font-face { font-family: 'Supreme Fallback'; src: local('Arial'); size-adjust: 97%; ascent-override: 96%; descent-override: 24%; }
 
 :root {
-  /* Color: name by role, not by hue. */
-  --c-bg: #f2f2f2;
-  --c-fg: #101010;
-  --c-muted: #6b6b6b;
-  --c-line: rgb(16 16 16 / 0.14);
-  --c-accent: #101010;
+  --c-bg: #d9dcd5;
+  --c-paper: #eceee9;
+  --c-fg: #101311;
+  --c-muted: #4a514b;
+  --c-line: rgb(16 19 17 / 0.16);
+  --c-accent: #ff4d1a;
   --c-curtain: var(--c-fg);
 
-  /* Type families */
-  --f-display: 'Display', system-ui, sans-serif; /* Next: var(--font-display) from next/font */
-  --f-body: system-ui, sans-serif;
+  --f-display: 'Supreme', 'Supreme Fallback', system-ui, sans-serif;
+  --f-body: 'Supreme', 'Supreme Fallback', system-ui, sans-serif;
+  --f-mono: 'Martian Mono', ui-monospace, monospace;
 
-  /* Fluid type scale (min @ 375px → max @ 1440px) */
-  --t-mega: clamp(4rem, 1.2rem + 14vw, 16rem);
-  --t-xl: clamp(2.5rem, 1.4rem + 4.8vw, 6rem);
-  --t-l: clamp(1.75rem, 1.3rem + 1.9vw, 3rem);
-  --t-m: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+  --t-mega: clamp(4.2rem, 0.6rem + 15.4vw, 17.5rem);
+  --t-xl: clamp(2.6rem, 1.2rem + 5.6vw, 7rem);
+  --t-l: clamp(1.6rem, 1.15rem + 1.9vw, 2.9rem);
+  --t-m: clamp(1.2rem, 1.05rem + 0.6vw, 1.6rem);
   --t-body: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
   --t-s: 0.875rem;
   --t-xs: 0.75rem;
 
-  /* Space: one fluid unit, multiplied. Vary section rhythm deliberately. */
   --u: clamp(0.5rem, 0.35rem + 0.6vw, 1rem);
   --gutter: clamp(1rem, 0.6rem + 1.6vw, 2.5rem);
   --cols: 12;
 
-  /* Shape: one radius rule for the whole site. */
   --radius: 0px;
+  --pill: 999px;
 
-  /* Layers */
+  --e-switch: cubic-bezier(0.16, 1, 0.3, 1);
+  --d-switch: 0.35s;
+
   --z-gl: 0;
   --z-content: 1;
   --z-header: 50;
