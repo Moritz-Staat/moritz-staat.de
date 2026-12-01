@@ -34,7 +34,7 @@ function decoding() {
     const off: (() => void)[] = [];
     let at = 0.1;
     all.filter((el) => el.hasAttribute('data-intro')).forEach((el) => {
-      const tl = decode(el, el.tagName === 'H1' ? 0.8 : 1.6);
+      const tl = decode(el, 2.4);
       tl.pause();
       intro.add(() => { tl.play(0); }, at);
       at += Math.min(tl.duration(), 0.9);
@@ -43,7 +43,7 @@ function decoding() {
       const regen = el.dataset.decode === 'regen';
       const tl = decode(el, regen ? 2.4 : 1.4);
       tl.pause();
-      const st = ScrollTrigger.create({ trigger: el, start: 'top 88%', once: true, onEnter: () => tl.play(0) });
+      const st = ScrollTrigger.create({ trigger: el, start: regen ? 'top bottom' : 'top 92%', once: true, onEnter: () => tl.play(0) });
       off.push(() => { st.kill(); tl.kill(); settle(el); });
       if (regen) {
         const link = el.closest<HTMLElement>('[data-regen]');

@@ -48,6 +48,7 @@ export function startTelemetry() {
     if (acc) acc.textContent = `${quote} %`;
     if (ctx) ctx.textContent = `${fmt(context)} / ${fmt(CTX_MAX)}`;
     if (bar) bar.style.transform = `scaleX(${Math.min(1, context / 2400)})`;
-    if (state) state.textContent = now - lastActive < 900 ? 'dekodiert' : 'wartet';
+    const live = now - lastActive < 900;
+    if (state) { state.textContent = live ? 'dekodiert' : 'wartet'; state.closest('.hud')?.classList.toggle('is-live', live); }
   });
 }

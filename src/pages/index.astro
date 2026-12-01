@@ -11,17 +11,16 @@ const fmtMonth = (d: string) => {
   const months = ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'];
   return `${months[+m - 1]} ${y}`;
 };
-const focusLine = focus.map((f) => f.title).join(', ').replace(/, ([^,]*)$/, ' und $1');
 ---
 <Base>
   <section class="hero" aria-labelledby="hero-h">
     <p class="prompt mono" aria-hidden="true"><span class="prompt__chev">&gt;</span> Wer ist Moritz Staat?</p>
-    <h1 id="hero-h" class="hero__name" data-decode data-intro>Moritz Staat</h1>
+    <h1 id="hero-h" class="hero__name">Moritz Staat</h1>
     <div class="hero__side">
     <p class="hero__answer" data-decode data-intro>Wirtschaftswissenschaftler aus Dortmund. Ich baue Systeme, die Arbeit erledigen, während niemand hinsieht: Workflows, lokale Sprachmodelle, Datenmodelle.</p>
     <div class="hero__meta">
       <p><span class="mono k">rolle</span> Werkstudent Digitalisierung bei W&amp;S Technik</p>
-      <p><span class="mono k">studium</span> M.Sc. Digitalisierungsmanagement, FernUniversität in Hagen</p>
+      <p><span class="mono k">studium</span> M.Sc. Wirtschaftswissenschaft, FernUniversität in Hagen</p>
       <p><span class="mono k">ort</span> {site.place}</p>
     </div>
     <div class="hero__actions">
@@ -74,7 +73,7 @@ const focusLine = focus.map((f) => f.title).join(', ').replace(/, ([^,]*)$/, ' u
   <section class="work" id="projekte" aria-labelledby="work-h">
     <header class="sec-head">
       <h2 id="work-h" class="sec-title" data-decode>Projekte</h2>
-      <p class="sec-lead"><span class="mono lead-k">ausgaben</span> Fünf Arbeiten mit echten Zahlen. Jede Zusammenfassung wird beim Ansehen neu erzeugt.</p>
+      <p class="sec-lead"><span class="mono lead-k">ausgaben</span> Fünf Arbeiten, jede mit einer Zahl, die sie belegt.</p>
     </header>
     <ol class="work__list">
       {projects.map((p, i) => (
@@ -82,9 +81,10 @@ const focusLine = focus.map((f) => f.title).join(', ').replace(/, ([^,]*)$/, ' u
           <a class="proj__link" href={`/projekte/${p.slug}/`} data-regen>
             <span class="proj__n mono">{String(i + 1).padStart(2, '0')}</span>
             <span class="proj__title">{p.title}</span>
-            <span class="proj__kicker">{p.kicker}</span>
-            <span class="proj__years mono">{p.years}</span>
             <span class="proj__summary" data-decode="regen">{p.summary}</span>
+            <span class="proj__fact"><span class="proj__fact-v">{p.facts[0].value}</span><span class="proj__fact-l">{p.facts[0].label}</span></span>
+            <span class="proj__years mono">{p.years}</span>
+            <span class="proj__kicker">{p.kicker}</span>
             <span class="proj__go mono" aria-hidden="true">öffnen</span>
           </a>
         </li>
@@ -94,7 +94,7 @@ const focusLine = focus.map((f) => f.title).join(', ').replace(/, ([^,]*)$/, ' u
 
   <section class="sys" id="themen" aria-labelledby="sys-h">
     <p class="sys__label mono" aria-hidden="true">systemprompt</p>
-    <h2 id="sys-h" class="sys__line" data-decode>Du arbeitest an {focusLine}.</h2>
+    <h2 id="sys-h" class="sys__line" data-decode>Du arbeitest an privater KI-Infrastruktur, an Workflow-Automatisierung und an PropTech. Und du gründest.</h2>
     <ul class="sys__list">
       {focus.map((f) => (
         <li data-reveal="up">

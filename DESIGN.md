@@ -65,6 +65,14 @@ EOS (Finale)                „<eos>“, E-Mail als Eingabezeile mit blinkendem 
 - Dunkel mit einer Akzentfarbe ist ein KI-Standard. Hier trägt das Konzept es: Inferenz läuft im Dunkeln, Bernstein ist die Farbe der Telemetrie, nicht Neon-Grün. Rot erscheint nur für abgelehnte Entwürfe.
 - Text-Scramble ist ein bekannter Effekt. Hier ist es kein Zufallszeichen-Salat, sondern ein echtes Verfahren: Entwurf, Prüfung, Annahme, mit sichtbarer Annahmequote.
 
-## Ruhezustand
+## Ruhezustand (bewusst leise)
 
-Der Caret blinkt, wo das Modell auf Eingabe wartet (Hero, Finale). Die Telemetrie fällt auf „wartet“, sobald nichts dekodiert. Unter reduzierter Bewegung steht aller Text sofort fertig da.
+Der Caret blinkt, wo das Modell auf Eingabe wartet (Hero, Finale). Die Telemetrie fällt auf „wartet“, sobald nichts dekodiert, und der Punkt hört auf zu blinken. Mehr bewegt sich im Ruhezustand nicht: Die Seite ist ein wartendes Modell, keine Animation in Dauerschleife. Unter reduzierter Bewegung steht aller Text sofort fertig da.
+
+## Entscheidungen aus den Reviews
+
+- **Tokens sind ganze Wörter**, keine Teilwörter: Screenreader und Suchmaschinen lasen sonst „Wir tscha ftsw issens …“.
+- **Name und Projekttitel dekodieren nicht**, nur Antwort- und Lead-Sätze: Der Name ist ab dem ersten Bild da (LCP), nach Seitenwechseln kommt die Seite nie halb leer an.
+- **Abgelehnte Entwürfe zeigen ein anderes Wort**, das das große Modell verwirft, wie bei echter spekulativer Dekodierung.
+- **Mona Sans** meldet der Impeccable-Detektor als häufig genutzte Schrift. Sie bleibt, weil ihre Breitenachse die Signature trägt (Entwurf schmal, geprüft breit).
+- **Überschriften im Klartext** (Stationen, Projekte, Notizen), die Metapher steht als Mono-Kürzel in der Lead-Zeile.

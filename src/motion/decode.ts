@@ -8,20 +8,8 @@ import { stats } from './telemetry';
 
 const STEP = 0.062; // Sekunden je Prüfschritt
 
-function chunks(word: string): string[] {
-  if (word.length <= 7) return [word];
-  const out: string[] = [];
-  const sizes = [5, 4, 6, 3];
-  let i = 0;
-  let k = word.charCodeAt(0) % sizes.length;
-  while (i < word.length) {
-    let n = sizes[k++ % sizes.length];
-    if (word.length - (i + n) < 3) n = word.length - i; // kein Rest unter drei Zeichen
-    out.push(word.slice(i, i + n));
-    i += n;
-  }
-  return out;
-}
+// Ganze Wörter als Tokens: Screenreader und Suchmaschinen lesen den Text unzerstückelt.
+const chunks = (word: string): string[] => [word];
 
 export function prepare(el: HTMLElement) {
   if (el.dataset.prepared) return;
@@ -36,6 +24,7 @@ export function prepare(el: HTMLElement) {
       const t = document.createElement('span');
       t.className = 'tk';
       t.textContent = c;
+      t.dataset.w = c;
       word.appendChild(t);
     }
     el.appendChild(word);
@@ -76,7 +65,12 @@ export function decode(el: HTMLElement, speed = 1) {
       }
     }, t + step * 0.7);
     if (reject) {
-      tl.add(() => b.classList.remove('x'), t + step * 1.25);
+      // Abgelehnt wird ein anderer Entwurf: kurz steht ein falsches Wort da, dann prüft das große Modell neu.
+      const real = b.textContent || '';
+      const pool = tks.map((x) => x.textContent || '').filter((w) => w !== real && w.length > 2);
+      const wrong = pool.length ? pool[Math.floor(rand() * pool.length)] : real;
+      tl.add(() => { b.textContent = wrong; }, t);
+      tl.add(() => { b.classList.remove('x'); b.textContent = real; }, t + step * 1.25);
       i += 1;
     } else {
       i += 2;
@@ -89,6 +83,7 @@ export function decode(el: HTMLElement, speed = 1) {
 /** Sofort fertig (reduzierte Bewegung, Rücksprung). */
 export function settle(el: HTMLElement) {
   if (!el.dataset.prepared) return;
+  el.querySelectorAll<HTMLElement>('.tk').forEach((t) => { if (t.dataset.w) t.textContent = t.dataset.w; });
   el.querySelectorAll('.tk').forEach((t) => { t.classList.remove('d', 'x'); t.classList.add('ok'); });
   el.classList.remove('is-decoding');
 }
