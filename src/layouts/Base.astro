@@ -1,0 +1,112 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import { site } from '../data/site';
+import '../styles/tokens.css';
+import '../styles/engine.css';
+import '../styles/site.css';
+
+interface Props { title?: string; description?: string; image?: string }
+const { title, description = site.description, image = '/og.jpg' } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.role}`;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
+const ogImage = new URL(image, Astro.site ?? site.url).href;
+const isHome = Astro.url.pathname === '/';
+const home = isHome ? '' : '/';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  jobTitle: site.role,
+  url: site.url,
+  email: `mailto:${site.email}`,
+  address: { '@type': 'PostalAddress', addressLocality: 'Dortmund', addressCountry: 'DE' },
+  alumniOf: [{ '@type': 'CollegeOrUniversity', name: 'TU Dortmund' }],
+  sameAs: site.socials.map((s) => s.href),
+};
+const nav = [
+  { href: `${home}#laeufe`, label: 'Stationen' },
+  { href: `${home}#projekte`, label: 'Projekte' },
+  { href: `${home}#kontakt`, label: 'Kontakt' },
+];
+---
+<!doctype html>
+<html lang="de" transition:animate="none">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="author" content={site.name} />
+    <meta name="theme-color" content="#0e0f11" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="de_DE" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <link rel="preload" href="/fonts/mona-sans-200_900-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
+    </script>
+    <ClientRouter fallback="swap" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Zum Inhalt springen</a>
+    <div id="curtain" transition:persist="curtain" aria-hidden="true">
+      <div class="curtain__panel">
+        {Array.from({ length: 10 }).map(() => <span class="curtain__row"></span>)}
+      </div>
+    </div>
+
+    <header class="frame">
+      <a class="frame__brand" href="/" aria-label="Moritz Staat, zur Startseite"><span class="frame__prompt" aria-hidden="true">&gt;</span>Moritz Staat</a>
+      <nav class="frame__nav" aria-label="Hauptnavigation">
+        <ul>
+          {nav.map((n) => <li><a class="tok-link" href={n.href}><span class="tok-link__in">{n.label}</span></a></li>)}
+          <li><a class="tok-link" href={site.cv} target="_blank" rel="noopener"><span class="tok-link__in">Lebenslauf</span></a></li>
+        </ul>
+      </nav>
+      <button class="frame__menu" type="button" aria-expanded="false" aria-controls="menu" data-menu-open>Menü</button>
+    </header>
+
+    <nav id="menu" class="menu" aria-label="Menü" hidden>
+      <button class="menu__close" type="button" data-menu-close>Schließen</button>
+      <ul>
+        {nav.map((n) => <li><a href={n.href} data-menu-link>{n.label}</a></li>)}
+        <li><a href={site.cv} target="_blank" rel="noopener" data-menu-link>Lebenslauf</a></li>
+      </ul>
+      <p class="menu__meta">{site.email}</p>
+    </nav>
+
+    <aside class="hud" aria-label="Telemetrie der Dekodier-Visualisierung (Simulation)">
+      <span class="hud__state"><span class="hud__dot" aria-hidden="true"></span><span data-tm-state>wartet</span></span>
+      <span class="hud__cell"><span class="hud__k">tok/s</span> <span class="hud__v" data-tm-rate>0</span></span>
+      <span class="hud__cell hud__cell--wide"><span class="hud__k">annahme</span> <span class="hud__v" data-tm-acc>0 %</span></span>
+      <span class="hud__cell hud__cell--wide"><span class="hud__k">kontext</span> <span class="hud__v" data-tm-ctx>0 / 28.672</span></span>
+      <span class="hud__cell hud__cell--wide"><span class="hud__k">draft</span> <span class="hud__v">n=2</span></span>
+      <span class="hud__sim">Simulation</span>
+      <span class="hud__bar" aria-hidden="true"><span data-tm-bar></span></span>
+    </aside>
+
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <slot name="footer" />
+
+    <script>
+      import { start } from '../engine/astro';
+      import { setupMotion } from '../motion/setup';
+      start(setupMotion);
+    </script>
+  </body>
+</html>

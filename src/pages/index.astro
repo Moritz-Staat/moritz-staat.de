@@ -1,0 +1,127 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Footer from '../components/Footer.astro';
+import { site, stations, projects, focus, notes } from '../data/site';
+import portrait from '../assets/portrait-bw.jpg';
+
+const runs = ['abitur', 'bsc', 'wus', 'sparmahl', 'msc', 'immo'].map((id) => stations.find((s) => s.id === id)!).reverse();
+const fmtMonth = (d: string) => {
+  const [y, m] = d.split('-');
+  const months = ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'];
+  return `${months[+m - 1]} ${y}`;
+};
+const focusLine = focus.map((f) => f.title).join(', ').replace(/, ([^,]*)$/, ' und $1');
+---
+<Base>
+  <section class="hero" aria-labelledby="hero-h">
+    <p class="prompt mono" aria-hidden="true"><span class="prompt__chev">&gt;</span> Wer ist Moritz Staat?</p>
+    <h1 id="hero-h" class="hero__name" data-decode data-intro>Moritz Staat</h1>
+    <div class="hero__side">
+    <p class="hero__answer" data-decode data-intro>Wirtschaftswissenschaftler aus Dortmund. Ich baue Systeme, die Arbeit erledigen, während niemand hinsieht: Workflows, lokale Sprachmodelle, Datenmodelle.</p>
+    <div class="hero__meta">
+      <p><span class="mono k">rolle</span> Werkstudent Digitalisierung bei W&amp;S Technik</p>
+      <p><span class="mono k">studium</span> M.Sc. Digitalisierungsmanagement, FernUniversität in Hagen</p>
+      <p><span class="mono k">ort</span> {site.place}</p>
+    </div>
+    <div class="hero__actions">
+      <a class="hero__cta hero__cta--primary" href={site.cv} target="_blank" rel="noopener"><span class="hero__cta-in">Lebenslauf (PDF)</span></a>
+      <a class="hero__cta" href="#projekte"><span class="hero__cta-in">Projekte ansehen</span></a>
+    </div>
+    </div>
+  </section>
+
+  <section class="ctx" id="kontext" aria-labelledby="ctx-h">
+    <figure class="ctx__media">
+      <Image src={portrait} alt="Porträt von Moritz Staat, lachend vor schwarzem Hintergrund" widths={[480, 720, 960]} sizes="(max-width: 900px) 80vw, 30vw" loading="lazy" />
+      <figcaption class="mono" aria-hidden="true">kontextfenster · 1 bild</figcaption>
+    </figure>
+    <div class="ctx__text">
+      <p class="prompt mono" aria-hidden="true"><span class="prompt__chev">&gt;</span> Werdegang in drei Absätzen</p>
+      <h2 id="ctx-h" class="sec-title" data-decode>Wirtschaft verstehen, Abläufe automatisieren.</h2>
+      {site.about.map((p, i) => <p class={`ctx__p ${i === 0 ? 'ctx__p--lead' : ''}`} data-reveal="up">{p}</p>)}
+    </div>
+  </section>
+
+  <section class="runs" id="laeufe" aria-labelledby="runs-h">
+    <header class="sec-head">
+      <h2 id="runs-h" class="sec-title" data-decode>Stationen</h2>
+      <p class="sec-lead"><span class="mono lead-k">läufe</span> Protokolliert wie Benchmark-Läufe. Neueste oben, jede Zeile lässt sich aufklappen.</p>
+    </header>
+    <ol class="runs__list">
+      <li class="runs__head" aria-hidden="true"><span>Lauf</span><span>Station</span><span>Ort</span><span>Zeitraum</span><span>Status</span></li>
+      {runs.map((s, i) => (
+        <li class="run" data-reveal="up">
+          <details>
+            <summary class="run__row">
+              <span class="run__id mono">#{String(runs.length - i).padStart(3, '0')}</span>
+              <span class="run__title">{s.title}</span>
+              <span class="run__org">{s.org}</span>
+              <span class="run__time mono">{s.from === s.to ? s.from : `${s.from} bis ${s.to}`}</span>
+              <span class={`run__status mono run__status--${s.status}`}>{s.status === 'laufend' ? 'läuft' : 'fertig'}</span>
+              <span class="run__toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="run__body">
+              <p>{s.summary}</p>
+              {s.points.length > 0 && <ul>{s.points.map((p) => <li>{p}</li>)}</ul>}
+            </div>
+          </details>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="work" id="projekte" aria-labelledby="work-h">
+    <header class="sec-head">
+      <h2 id="work-h" class="sec-title" data-decode>Projekte</h2>
+      <p class="sec-lead"><span class="mono lead-k">ausgaben</span> Fünf Arbeiten mit echten Zahlen. Jede Zusammenfassung wird beim Ansehen neu erzeugt.</p>
+    </header>
+    <ol class="work__list">
+      {projects.map((p, i) => (
+        <li class="proj" data-reveal="up">
+          <a class="proj__link" href={`/projekte/${p.slug}/`} data-regen>
+            <span class="proj__n mono">{String(i + 1).padStart(2, '0')}</span>
+            <span class="proj__title">{p.title}</span>
+            <span class="proj__kicker">{p.kicker}</span>
+            <span class="proj__years mono">{p.years}</span>
+            <span class="proj__summary" data-decode="regen">{p.summary}</span>
+            <span class="proj__go mono" aria-hidden="true">öffnen</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="sys" id="themen" aria-labelledby="sys-h">
+    <p class="sys__label mono" aria-hidden="true">systemprompt</p>
+    <h2 id="sys-h" class="sys__line" data-decode>Du arbeitest an {focusLine}.</h2>
+    <ul class="sys__list">
+      {focus.map((f) => (
+        <li data-reveal="up">
+          <h3 class="sys__h">{f.title}</h3>
+          <p>{f.text}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="hist" id="verlauf" aria-labelledby="hist-h">
+    <header class="sec-head">
+      <h2 id="hist-h" class="sec-title" data-decode>Notizen</h2>
+      <p class="sec-lead"><span class="mono lead-k">verlauf</span> Kurze Einträge, zuerst auf <a class="ilink" href={site.socials[0].href} target="_blank" rel="noopener">LinkedIn</a> erschienen.</p>
+    </header>
+    <ol class="hist__list">
+      {notes.map((n) => (
+        <li class="msg" data-reveal="up">
+          <time class="msg__time mono" datetime={n.date}>{fmtMonth(n.date)}</time>
+          <div class="msg__body">
+            <h3 class="msg__title">{n.title}</h3>
+            <p>{n.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <Footer slot="footer" />
+</Base>

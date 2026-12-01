@@ -1,0 +1,28 @@
+---
+import { site } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="eos" id="kontakt">
+  <p class="eos__tag mono" aria-hidden="true">&lt;eos&gt;</p>
+  <h2 class="eos__title" data-decode>Ende der Ausgabe. Ihre Eingabe?</h2>
+  <p class="eos__lead">Ein Projekt, eine Frage, eine Stelle: Schreiben Sie mir. Ich antworte persönlich.</p>
+  <a class="eos__input" href={`mailto:${site.email}`}>
+    <span class="eos__chev mono" aria-hidden="true">&gt;</span>
+    <span class="eos__mail">{site.email}</span>
+    <span class="caret" aria-hidden="true"></span>
+    <span class="eos__send mono">senden</span>
+  </a>
+  <ul class="eos__links">
+    {site.socials.map((s) => (
+      <li><a href={s.href} target="_blank" rel="noopener"><span class="eos__k">{s.label}</span><span class="eos__v">{s.handle}</span></a></li>
+    ))}
+    <li><a href={site.cv} target="_blank" rel="noopener"><span class="eos__k">Lebenslauf</span><span class="eos__v">PDF herunterladen</span></a></li>
+  </ul>
+  <div class="eos__base">
+    <span>{site.place}, {site.coords}</span>
+    <span>© {year} {site.name}</span>
+    <a href="/rechtliches/#impressum">Impressum</a>
+    <a href="/rechtliches/#datenschutz">Datenschutz</a>
+    <span class="eos__colophon">Gesetzt in Mona Sans und JetBrains Mono. Die Dekodierung ist eine Visualisierung, es läuft kein Modell.</span>
+  </div>
+</footer>

@@ -1,0 +1,88 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Footer from '../../components/Footer.astro';
+import { projects } from '../../data/site';
+import innotrans from '../../assets/innotrans.jpg';
+import sparmahl from '../../assets/sparmahl.png';
+
+export function getStaticPaths() {
+  return projects.map((p, i) => ({ params: { slug: p.slug }, props: { p, next: projects[(i + 1) % projects.length], i } }));
+}
+const { p, next, i } = Astro.props;
+const images = {
+  innotrans: { src: innotrans, alt: 'Moritz Staat neben dem Quiz-Automaten „Chris-O-Mat“ am Messestand der W&S Technik auf der InnoTrans' },
+  sparmahl: { src: sparmahl, alt: 'Logo der App SparMahl' },
+};
+const img = p.image ? images[p.image] : null;
+---
+<Base title={p.title} description={`${p.summary} ${p.kicker}, ${p.years}.`}>
+  <article class="case">
+    <header class="case__head">
+      <a class="case__back tok-link" href="/#projekte"><span class="tok-link__in">Alle Projekte</span></a>
+      <p class="prompt mono" aria-hidden="true"><span class="prompt__chev">&gt;</span> Erkläre {p.title}</p>
+      <h1 class="case__title" data-decode data-intro>{p.title}</h1>
+      <p class="case__summary" data-decode data-intro>{p.summary}</p>
+      <dl class="case__meta">
+        <div><dt class="mono">rolle</dt><dd>{p.role}</dd></div>
+        <div><dt class="mono">zeitraum</dt><dd>{p.years}</dd></div>
+        <div><dt class="mono">werkzeuge</dt><dd>{p.stack.join(', ')}</dd></div>
+        {p.link && <div><dt class="mono">link</dt><dd><a class="ilink" href={p.link.href} target="_blank" rel="noopener">{p.link.label}</a></dd></div>}
+      </dl>
+    </header>
+
+    <section class="case__stream" aria-labelledby="stream-h">
+      <h2 id="stream-h" class="case__label mono">verarbeitungskette</h2>
+      <ol class="stream" data-stream>
+        {p.pipeline.map((s, k) => (
+          <li class="stream__tok" style={`--k:${k}`}>
+            <span class="stream__label">{s.label}</span>
+            {s.note && <span class="stream__note mono">{s.note}</span>}
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="case__facts" aria-label="Messwerte">
+      {p.facts.map((f) => (
+        <div class="fact" data-reveal="up">
+          <span class="fact__v">{f.value}</span>
+          <span class="fact__l">{f.label}</span>
+        </div>
+      ))}
+    </section>
+
+    <section class="case__body">
+      <div class="case__block">
+        <h2 class="case__h mono">kontext</h2>
+        <p class="case__p case__p--lead" data-decode>{p.context}</p>
+      </div>
+      <div class="case__block">
+        <h2 class="case__h mono">idee</h2>
+        <p class="case__p" data-reveal="up">{p.idea}</p>
+      </div>
+      {img && (
+        <figure class={`case__figure case__figure--${p.image}`} data-reveal="clip">
+          <Image src={img.src} alt={img.alt} widths={[480, 800, 1200]} sizes="(max-width: 900px) 92vw, 50vw" loading="lazy" />
+        </figure>
+      )}
+      <div class="case__block">
+        <h2 class="case__h mono">umsetzung</h2>
+        <ul class="case__list">{p.craft.map((c) => <li data-reveal="up">{c}</li>)}</ul>
+      </div>
+      <div class="case__block">
+        <h2 class="case__h mono">ergebnis</h2>
+        <p class="case__p" data-reveal="up">{p.outcome}</p>
+      </div>
+    </section>
+
+    <nav class="case__next" aria-label="Nächstes Projekt">
+      <a href={`/projekte/${next.slug}/`} class="next">
+        <span class="next__label mono">&gt; nächster prompt</span>
+        <span class="next__title">Erkläre {next.title}</span>
+        <span class="next__idx mono">{String(((i + 1) % projects.length) + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}</span>
+      </a>
+    </nav>
+  </article>
+  <Footer slot="footer" />
+</Base>
