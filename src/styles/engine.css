@@ -64,7 +64,9 @@ html.lenis, html.lenis body { height: auto; }
 [data-gl] { position: relative; }
 
 /* Hidden-until-revealed (only when motion is allowed and JS runs) */
-.motion [data-split], .motion [data-reveal] { visibility: hidden; }
+.motion [data-split] { visibility: hidden; }
+/* Blöcke nur über Deckkraft verstecken: so bleiben sie fokussierbar und im Accessibility-Tree. */
+.motion [data-reveal] { opacity: 0; }
 .split-line { padding-bottom: 0.08em; margin-bottom: -0.08em; } /* descender room inside masks */
 /* SplitText turns each line into a block: keep text-indent on the first line only. */
 [data-split] > * , [data-split] > * > * { text-indent: 0; }
