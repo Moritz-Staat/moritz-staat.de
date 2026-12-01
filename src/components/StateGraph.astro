@@ -92,7 +92,8 @@ const variants = [
           const inner = (
             <>
               <rect class="node__pill" x={n.x - n.w / 2} y={n.y - n.h / 2} width={n.w} height={n.h} rx={n.h / 2} />
-              <text class="node__label" x={n.x} y={n.y + 2}>{n.label}</text>
+              {/* Leerzeichen am Ende: Screenreader-Text lautet „Abitur 2019“ statt „Abitur2019“ (axe label-content-name-mismatch), im Bild unsichtbar */}
+              <text class="node__label" x={n.x} y={n.y + 2}>{`${n.label} `}</text>
               {l.vertical
                 ? <text class={`node__sub ${n.x > 200 ? 'node__sub--l' : 'node__sub--r'}`} x={n.x > 200 ? n.x - n.w / 2 - 12 : n.x + n.w / 2 + 12} y={n.y + 1}>{n.sub}</text>
                 : <text class="node__sub" x={n.x} y={n.y + n.h / 2 + 20}>{n.sub}</text>}
@@ -108,6 +109,6 @@ const variants = [
     </svg>
   ))}
   <figcaption class="sr-only">
-    Stationen in Reihenfolge: Abitur 2019, B.Sc. an der TU Dortmund ab 2019, W&S Technik ab März 2023, SparMahl ab 2023, M.Sc. an der FernUniversität ab 2024, Hausverwaltung ab 2025. Der nächste Zustand ist offen.
+    Stationen in Reihenfolge: Abitur 2019, B.Sc. an der TU Dortmund ab 2019, W&S Technik ab März 2023, SparMahl ab 2023, M.Sc. an der FernUniversität ab 2024, Digitalisierung einer Hausverwaltung ab 2025. Der nächste Zustand ist offen.
   </figcaption>
 </figure>

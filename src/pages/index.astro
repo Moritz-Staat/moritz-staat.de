@@ -27,7 +27,7 @@ const fmtMonth = (d: string) => {
           <a class="pill-btn" href="#kontakt" data-fill><span class="pill-btn__fill" aria-hidden="true"></span><span>Kontakt</span></a>
         </div>
         <div class="hero__aside">
-          <p class="hero__role">Werkstudent Digitalisierung bei W&amp;S Technik, {site.place}</p>
+          <p class="hero__role">{site.now}</p>
           <p class="hero__intro">{site.intro}</p>
           <p class="hero__gloss"><span class="mono">Staat</span>, englisch <em>state</em>: der Zustand eines Systems.</p>
         </div>
@@ -53,7 +53,7 @@ const fmtMonth = (d: string) => {
   <section class="table-sec" id="stationen" data-state="stationen" aria-labelledby="stationen-h">
     <header class="sec-head">
       <h2 id="stationen-h" class="sec-title" data-split="lines">Stationen</h2>
-      <p class="sec-lead"><span class="mono">übergangstabelle</span> Jede Station ist ein Zustand, jeder Wechsel hat einen Auslöser. Neueste oben.</p>
+      <p class="sec-lead"><span class="mono">übergangstabelle</span> Ausbildung, Arbeit und Gründung. Jede Station ist ein Zustand, jeder Wechsel hat einen Auslöser. Neueste oben.</p>
     </header>
     <ol class="transitions">
       <li class="transitions__head" aria-hidden="true">
@@ -82,7 +82,7 @@ const fmtMonth = (d: string) => {
   <section class="work" id="projekte" data-state="projekte" aria-labelledby="projekte-h">
     <header class="sec-head sec-head--work">
       <h2 id="projekte-h" class="sec-title" data-split="lines">Projekte</h2>
-      <p class="sec-lead"><span class="mono">workflows</span> Fünf Projekte, jedes mit seiner echten Verarbeitungskette.</p>
+      <p class="sec-lead"><span class="mono">workflows</span> Fünf Projekte aus Arbeit, Studium und eigener Infrastruktur, jedes mit seiner tatsächlichen Verarbeitungskette.</p>
     </header>
     <ol class="work__list">
       {projects.map((p, i) => (
@@ -103,7 +103,7 @@ const fmtMonth = (d: string) => {
   <section class="loops" id="themen" data-state="dauerzustände" aria-labelledby="themen-h">
     <header class="sec-head">
       <h2 id="themen-h" class="sec-title" data-split="lines">Schwerpunkte</h2>
-      <p class="sec-lead"><span class="mono">dauerzustände</span> Themen, die sich immer wieder selbst auslösen.</p>
+      <p class="sec-lead"><span class="mono">dauerzustände</span> Themen, die sich durch alle Stationen ziehen.</p>
     </header>
     <ul class="loops__grid">
       {focus.map((f, i) => (
@@ -118,7 +118,7 @@ const fmtMonth = (d: string) => {
   <section class="log" id="notizen" data-state="log" aria-labelledby="log-h">
     <header class="sec-head">
       <h2 id="log-h" class="sec-title" data-split="lines">Notizen</h2>
-      <p class="sec-lead"><span class="mono">log</span> Kurze Einträge, zuerst auf <a class="ilink" href={site.socials[0].href} target="_blank" rel="noopener">LinkedIn</a> erschienen.</p>
+      <p class="sec-lead"><span class="mono">log</span> Auszüge aus meinen Beiträgen auf <a class="ilink" href={site.socials[0].href} target="_blank" rel="noopener">LinkedIn</a>.</p>
     </header>
     <ol class="log__list">
       {notes.map((n) => (
