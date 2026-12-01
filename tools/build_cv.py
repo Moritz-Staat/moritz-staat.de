@@ -18,7 +18,7 @@ from reportlab.platypus import (BaseDocTemplate, Frame, PageTemplate, Paragraph,
                                 Spacer, KeepTogether, CondPageBreak, NextPageTemplate)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "Lebenslauf_Moritz_Staat.pdf")
+OUT = os.path.join(ROOT, "public", "Lebenslauf_Moritz_Staat.pdf")
 PHOTO = os.path.join(ROOT, "images", "portrait-cv.jpg")
 
 PW, PH = A4
