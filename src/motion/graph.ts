@@ -111,10 +111,12 @@ export function startGraph() {
 
     let visible = true;
     const vis = ScrollTrigger.create({ trigger: svg, start: 'top bottom', end: 'bottom top', onToggle: (s) => { visible = s.isActive; } });
+    const lite = narrow();
     const tick = (t: number) => {
       if (!visible) return;
+      if (lite) { g.packets.forEach((c) => c.setAttribute('opacity', '0')); }
       const span = state.len;
-      g.packets.forEach((c, i) => {
+      if (!lite) g.packets.forEach((c, i) => {
         if (span < 60) { c.setAttribute('opacity', '0'); return; }
         const d = (t * 110 + (i * span) / g.packets.length) % span;
         const pt = g.route.getPointAtLength(d);

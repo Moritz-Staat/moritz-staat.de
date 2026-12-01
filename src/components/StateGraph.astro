@@ -10,13 +10,13 @@ const short: Record<string, string> = {
 };
 const nodes: N[] = order.map((id) => {
   const s = stations.find((x) => x.id === id)!;
-  return { id, label: short[id], sub: s.from, event: s.event };
+  return { id, label: short[id], sub: s.from, event: s.event, href: `#station-${id}` };
 });
 nodes.push({ id: 'next', label: 'Nächster Zustand', sub: 'offen', event: 'kontakt', href: '#kontakt', open: true });
 
 type Layout = { w: number; h: number; pos: [number, number][]; vertical: boolean };
 const layouts: Record<'wide' | 'tall', Layout> = {
-  wide: { w: 1400, h: 470, vertical: false, pos: [[95, 370], [300, 260], [520, 370], [745, 225], [955, 340], [1150, 205], [1300, 95]] },
+  wide: { w: 1400, h: 470, vertical: false, pos: [[95, 370], [300, 260], [520, 370], [745, 225], [955, 340], [1140, 205], [1262, 92]] },
   tall: { w: 390, h: 980, vertical: true, pos: [[105, 60], [270, 190], [110, 325], [275, 460], [110, 595], [275, 730], [195, 890]] },
 };
 
@@ -98,10 +98,8 @@ const variants = [
                 : <text class="node__sub" x={n.x} y={n.y + n.h / 2 + 20}>{n.sub}</text>}
             </>
           );
-          return n.href ? (
-            <a href={n.href} class={`node node--open`} data-half={l.vertical ? n.h / 2 : n.w / 2} data-node={i} data-node-id={n.id} >{inner}</a>
-          ) : (
-            <g class="node" data-half={l.vertical ? n.h / 2 : n.w / 2} data-node={i} data-node-id={n.id} data-node-label={n.label}>{inner}</g>
+          return (
+            <a href={n.href} class={`node${n.open ? ' node--open' : ''}`} data-half={l.vertical ? n.h / 2 : n.w / 2} data-node={i} data-node-id={n.id} data-node-label={n.open ? undefined : n.label}>{inner}</a>
           );
         })}
       </g>

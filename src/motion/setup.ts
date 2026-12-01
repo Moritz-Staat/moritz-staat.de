@@ -37,6 +37,7 @@ function frame() {
     if (Math.abs(y - last) < 4) return;
     document.documentElement.classList.toggle('frame-away', y > 160 && y > last);
     document.documentElement.classList.toggle('scrolled', y > 40);
+    document.documentElement.classList.toggle('at-top', y <= 40);
     last = y;
   });
 }
@@ -108,6 +109,13 @@ function menu() {
 }
 
 export function setupMotion() {
+  document.documentElement.classList.add('at-top');
+  onPage(() => {
+    const h = document.documentElement.classList;
+    h.toggle('at-top', scrollY <= 40);
+    h.toggle('scrolled', scrollY > 40);
+    h.remove('frame-away');
+  });
   transition();
   frame();
   fills();

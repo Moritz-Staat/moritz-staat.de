@@ -35,6 +35,11 @@ export function startReadout() {
         onToggle: (self) => { if (self.isActive) setReadout(s.dataset.state!); },
       }),
     );
+    // Nach Zurück oder Sprung: Zustand aus der aktuellen Position neu bestimmen.
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      const active = triggers.findIndex((t) => t.isActive);
+      if (active > -1) setReadout(sections[active].dataset.state!);
+    }));
     return () => triggers.forEach((t) => t.kill());
   });
 }

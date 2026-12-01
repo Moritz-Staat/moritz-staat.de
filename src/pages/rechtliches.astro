@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Footer from '../components/Footer.astro';
 import LegalText from '../components/LegalText.astro';
 ---
 <Base title="Impressum und Datenschutz" description="Impressum nach § 5 DDG und Datenschutzerklärung der Website von Moritz Staat, Dortmund." state="rechtliches">
@@ -13,4 +14,5 @@ import LegalText from '../components/LegalText.astro';
       <LegalText />
     </div>
   </article>
+  <Footer slot="footer" />
 </Base>
